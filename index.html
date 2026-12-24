@@ -4,261 +4,451 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BLOC — Furniture for Dense Living</title>
+  <meta name="description" content="狭い部屋のための都市の家具、BLOC。低いソファ、見せる収納と隠す収納を一体にした棚、折り畳めるテーブルを、製品番号と寸法と値段で選ぶ架空の家具ブランドです。" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="canonical" href="https://design.furniture-urban.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath fill='%23F5F5F3' fill-rule='evenodd' d='M8 5h10a5 5 0 0 1 5 5v2q0 3-3 4 3 1 3 4v2a5 5 0 0 1-5 5H8zm5 4v5h3a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2zm0 9v5h3a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2z'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BLOC — Furniture for Dense Living" />
+  <meta property="og:description" content="狭い部屋の制約を自己表現に変える、都市の道具としての家具。製品番号と寸法と値段で選ぶ架空のブランド。" />
+  <meta property="og:url" content="https://design.furniture-urban.riumu.net/" />
+  <meta property="og:image" content="https://design.furniture-urban.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="黒い地に白い極太の「BLOC」の題字を置き、下に高層ビルの見える窓辺の緑のソファの写真を載せた、家具ブランドの最初の画面" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Barlow:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Barlow:wght@400;500&display=swap"></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --black: #0A0A0A;
       --white: #F5F5F3;
-      --accent: #E84C1B;
-      --border: #1E1E1E;
-      --border-l: #DCDCDA;
-      --mono: #888888;
-      --font-display: 'Barlow Condensed', sans-serif;
+      --accent: #E84C1B;               /* 触れたとき・選んだときだけ */
+      --bar: 64px;                     /* 頭の帯の高さ */
+      --edge: clamp(1rem, 4vw, 3rem);  /* 左右の余白 */
+      --sec: 6rem;                     /* 節の上下の余白 */
+      --out: cubic-bezier(.16, 1, .3, 1);
+      --font-display: 'Barlow Condensed', Impact, 'Roboto Condensed', sans-serif-condensed, 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
       --font-body: 'Barlow', sans-serif;
     }
-    html { scroll-behavior: smooth; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
-    body { background: var(--black); color: var(--white); font-family: var(--font-body); overflow-x: hidden; }
+    /* 地は黒と白の 2 つだけ。線・添え書き・ボタンの面の色は地ごとに持つ */
+    .dark { --ground: var(--black); --ink: var(--white); --line: #2A2A28; --muted: #A3A3A0; --plate: #232321; }
+    .light { --ground: var(--white); --ink: var(--black); --line: #DCDCDA; --muted: #5A5A57; --plate: #E2E2DF; }
+    .dark, .light { background: var(--ground); color: var(--ink); }
+    html { scroll-padding-top: var(--bar); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    body { background: var(--black); color: var(--white); font: 400 1rem/1.7 var(--font-body); line-break: strict; overflow-wrap: break-word; }
+    p { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }  /* 日本語は 、。 と <wbr> でだけ折る */
     a { color: inherit; text-decoration: none; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    nav {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 10;
-      min-height: 68px;
-      padding: 1rem clamp(1rem, 4vw, 3rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      mix-blend-mode: difference;
-    }
-    .logo, h1, h2, .num {
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .logo, h1, h2 {
       font-family: var(--font-display);
       font-weight: 900;
       letter-spacing: -.04em;
       line-height: .82;
       text-transform: uppercase;
     }
-    .logo { font-size: 2rem; letter-spacing: -.02em; }
-    .nav-links { display: flex; gap: clamp(1rem, 3vw, 2.5rem); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, .zone b { margin-left: -.025em; }  /* 字の左の余白ぶん寄せて、写真や表の左端とそろえる */
+    .skip {
+      position: fixed;
+      z-index: 11;
+      top: 9px;
+      left: var(--edge);
+      display: grid;
+      place-items: center;
+      min-height: 46px;
+      padding-inline: 1.25rem;
+      background: var(--white);
+      color: var(--black);
+      translate: 0 -200%;
+      transition: translate .2s;
+    }
+    .skip:focus { translate: 0; }
+
+    /* 頭の帯。地の色は、いますぐ下にある節（黒・白）に合わせて替わる */
+    .bar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      height: var(--bar);
+      padding-inline: var(--edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      transition: background-color .15s, color .15s, border-color .15s;
+    }
+    .logo { display: flex; align-items: center; min-height: 46px; font-size: 2rem; letter-spacing: -.02em; transform-origin: 0 50%; transition: scale .2s var(--out); }
+    .logo:hover { scale: 1.06; }
+    .logo:active { scale: .97; }
+    #site-menu {
+      position: fixed;
+      inset: var(--bar) 0 auto;
+      width: auto;
+      padding: 0 var(--edge);
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      background: var(--ground);
+      color: var(--ink);
+      list-style: none;
+      opacity: 0;
+      translate: 0 -10px;
+      transition: opacity .28s var(--out), translate .28s var(--out), display .28s allow-discrete, overlay .28s allow-discrete;
+    }
+    #site-menu:popover-open { opacity: 1; translate: none; }
+    @starting-style { #site-menu:popover-open { opacity: 0; translate: 0 -10px; } }
+    #site-menu li + li { border-top: 1px solid var(--line); }
+    #site-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 76px;
+      font: 900 3.25rem/.82 var(--font-display);
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+      background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 100% no-repeat;
+      transition: background-size .25s var(--out), color .15s, padding-left .25s var(--out);
+    }
+    #site-menu a:is(:active, :focus-visible) { background-size: 100% 100%; color: var(--black); padding-left: .75rem; }
+    @media (hover: hover) { #site-menu a:hover { background-size: 100% 100%; color: var(--black); padding-left: .75rem; } }
+    #site-menu a:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
+
+    /* ボタンは壁のスイッチ。枠の中の面が、触れた側へ少し、押した側へ深く傾き、沈んだ半分が暗くなる */
+    .btn {
+      --side: 1;    /* 1 = 右が沈む、-1 = 左が沈む */
+      --tilt: 0deg;
+      --dip: 0;
+      container-type: inline-size;
+      display: grid;
+      width: 14rem;
+      height: 48px;
+      padding: 3px;
+      border: 1px solid currentColor;
+      background: none;
+      color: inherit;
+      font: 500 1rem/1 var(--font-body);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn span {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      background: var(--plate);
+      transform: perspective(300cqw) rotateY(calc(var(--side) * var(--tilt)));
+      transition: transform .45s cubic-bezier(.3, 1.45, .5, 1), background-color .2s, color .2s;
+    }
+    .btn span::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 50% 0 0;
+      translate: calc((var(--side) + 1) * 50%);
+      background: var(--black);
+      opacity: var(--dip);
+      transition: opacity .2s;
+    }
+    @media (hover: hover) {
+      .btn:hover { --tilt: 6deg; --dip: .06; }
+      .btn:hover span { background: var(--accent); color: var(--black); }
+    }
+    .btn:is(:active, .down), .site-nav:has(:popover-open) .menu-btn { --tilt: 13deg; --dip: .3; }
+    .btn:is(:active, .down) span { background: var(--accent); color: var(--black); }
+    .btn:is(:active, .down) span, .btn:is(:active, .down) span::after { transition-duration: .09s; }
+    .menu-btn { width: 6.75rem; height: 46px; font-size: .875rem; }
+    .menu-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
     .hero-black {
-      min-height: 100svh;
-      padding: 7rem clamp(1rem, 4vw, 3rem) 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      align-items: last baseline;
+      gap: 1.5rem 2.5rem;
+      padding: calc(var(--bar) + 1rem) var(--edge) var(--edge);
+    }
+    /* .58 は「BLOC」4 文字がちょうど幅いっぱいになる比率。広い画面では高さの 3 割で止める。
+       字体が届くまでは、幅の広い代わりの字がはみ出さないよう .48 にしておく */
+    h1 { font-size: min((100vw - 2 * var(--edge)) * var(--fit, .48), 31svh); white-space: nowrap; }
+    .fit { --fit: .58; }
+    .tagline {
+      flex: 1 1 20rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: last baseline;
+      gap: .5rem 2rem;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+    }
+    .scroll { color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+    .hero-img, .product-img { position: relative; border: 1px solid currentColor; background: var(--plate); }
+    .hero-img { flex: 0 0 100%; aspect-ratio: 2; max-height: 82svh; }
+    .hero-img img { position: absolute; inset: 0; }
+
+    .kicker { color: var(--muted); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
+    h2 { position: relative; font-size: clamp(4.5rem, 12vw, 12rem); margin-bottom: 1.5rem; }
+    .num { position: absolute; z-index: -1; right: .01em; bottom: 0; font-size: 2.8em; opacity: .06; pointer-events: none; user-select: none; }
+    .section { padding: var(--sec) var(--edge); }
+
+    .room-system { display: grid; grid-template-columns: minmax(min-content, .78fr) 1.22fr; }
+    .room-copy { padding: var(--sec) var(--edge); display: flex; flex-direction: column; justify-content: space-between; min-height: 72svh; }
+    .room-copy p:last-child { color: var(--muted); max-width: 30rem; }
+    .room-map { display: grid; grid-template: 1fr 1fr / 1.15fr .85fr; gap: 1px; padding-left: 1px; background: var(--white); }
+    .zone {
+      position: relative;
+      isolation: isolate;
+      padding: 1rem;
+      background: #ECECEA;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--black);
-      animation: fade .8s ease both;
+      transition: color .2s;
     }
-    h1 { font-size: clamp(6rem, 22vw, 22rem); }
-    .tagline {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: end;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-      color: #b8b8b8;
-      font-size: clamp(1rem, 2vw, 1.35rem);
-      max-width: 1100px;
-    }
-    .scroll { color: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .zone:first-child { grid-row: span 2; background: #DBDBD8; }
+    .zone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--black); scale: 1 0; transform-origin: 50% 100%; transition: scale .3s var(--out); }
+    .zone b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 6vw, 6rem); line-height: .82; text-transform: uppercase; letter-spacing: -.04em; }
+    .zone span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    /* 3 つの線画は同じ縮尺（1 目盛り = 1cm）で、寸法の違いがそのまま見える。幅は左の名前にかからない大きさ */
+    .zone svg { position: absolute; right: 1rem; bottom: 1rem; width: min(20vw - 2.4rem, 22rem); fill: none; stroke: currentColor; opacity: .5; }
+    .zone path { vector-effect: non-scaling-stroke; }
+    @media (hover: hover) { .zone:hover { --muted: #A3A3A0; color: var(--white); } .zone:hover::before { scale: 1; } }
+    .zone:is(:active, :focus-visible) { --muted: #A3A3A0; color: var(--white); }
+    .zone:is(:active, :focus-visible)::before { scale: 1; }
+    .zone:focus-visible { outline-offset: -6px; }
+
     .product-sec {
-      position: relative;
       min-height: 100svh;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: clamp(2rem, 6vw, 6rem);
-      padding: 7rem clamp(1rem, 4vw, 3rem);
-      overflow: hidden;
+      padding: var(--sec) var(--edge);
     }
-    .product-sec.dark { background: var(--black); color: var(--white); border-top: 1px solid var(--border); }
-    .product-sec.light { background: var(--white); color: var(--black); border-top: 1px solid var(--border-l); }
-    .num {
-      position: absolute;
-      right: -2vw;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: clamp(16rem, 36vw, 50rem);
-      opacity: .06;
-      pointer-events: none;
-      user-select: none;
+    .product-sec.dark { border-top: 1px solid var(--line); }
+    .product-img { aspect-ratio: 1; }
+    #p03 img { object-position: 85%; }  /* 机と、通り過ぎる人の両方が入る位置 */
+    .product-copy { isolation: isolate; max-width: 560px; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: currentColor; border: 1px solid currentColor; margin: 2rem 0; line-height: 1.4; }
+    .meta div { background: var(--ground); padding: 1rem; }
+    .meta dt { font-size: .75rem; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; margin-bottom: .25rem; }
+    .price { font-size: 1.3rem; font-weight: 500; }
+
+    .spec-grid { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); margin-top: 2rem; text-align: left; line-height: 1.4; }
+    .spec-grid :is(th, td) { padding: 1rem; border: 1px solid var(--line); }
+    .spec-grid th { font: 800 1.35rem/1 var(--font-display); text-transform: uppercase; }
+    .spec-grid thead th { color: var(--muted); font-size: 1.1rem; }
+    .spec-grid th:first-child { width: 31%; }
+    .collection-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2rem; list-style: none; }
+    .mini { background: var(--ground); padding: 1rem; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; }
+    .mini b { font-family: var(--font-display); font-weight: 800; font-size: 2.8rem; line-height: .82; text-transform: uppercase; }
+
+    .cta-full { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; padding: var(--sec) var(--edge); }
+    .cta-full p:not(.kicker) { color: var(--muted); max-width: 42rem; margin-bottom: 2rem; }
+    footer.dark { padding: 1rem var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .8rem; }
+
+    .reveal { transition: opacity .6s ease; }
+    .wait { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-black > * { animation: fade .8s ease both; }
+      @keyframes fade { from { opacity: 0; } }
     }
-    .product-img { aspect-ratio: 4/3; border: 1px solid currentColor; overflow: hidden; background: #222; }
-    .product-copy { position: relative; z-index: 1; max-width: 560px; }
-    .kicker { color: var(--mono); font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
-    h2 { font-size: clamp(4.5rem, 12vw, 12rem); margin-bottom: 1.5rem; }
-    .meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: currentColor;
-      border: 1px solid currentColor;
-      margin: 2rem 0;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .btn span { transform: none; }
     }
-    .meta div { background: inherit; padding: 1rem; }
-    .dark .meta div { background: var(--black); }
-    .light .meta div { background: var(--white); }
-    .meta b { display: block; font-size: .68rem; color: var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: .25rem; }
-    .price { color: currentColor; font-size: 1.3rem; font-weight: 500; }
-    .btn {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      padding: .8rem 1.2rem;
-      border: 1px solid currentColor;
-      font-size: .78rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      transition: background-color .2s, color .2s;
+
+    @media (min-width: 761px) {
+      .menu-btn { display: none; }
+      .light .product-img { order: 1; }  /* 白い節だけ写真を右に置く */
+      #site-menu { position: static; display: flex; gap: clamp(1rem, 3vw, 2.5rem); padding: 0; border: 0; background: none; overflow: visible; opacity: 1; translate: none; transition: none; }
+      #site-menu li + li { border: 0; }
+      #site-menu a { min-height: 46px; font: 500 .875rem/1 var(--font-body); letter-spacing: .14em; background: linear-gradient(currentColor, currentColor) 0 78% / 0 2px no-repeat; }
+      #site-menu a:is(:hover, :active, :focus-visible) { background-size: 100% 2px; color: inherit; padding-left: 0; }
+      #site-menu a:active { opacity: .7; }
+      #site-menu a:focus-visible { outline-color: var(--accent); outline-offset: 3px; }
     }
-    .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--black); }
-    .section { padding: 6rem clamp(1rem, 4vw, 3rem); background: var(--white); color: var(--black); }
-    .section h2 { font-size: clamp(4rem, 11vw, 10rem); }
-    .room-system {
-      display: grid;
-      grid-template-columns: .78fr 1.22fr;
-      gap: 1px;
-      background: var(--border-l);
-      border-block: 1px solid var(--border-l);
-    }
-    .room-copy {
-      background: var(--white);
-      color: var(--black);
-      padding: 6rem clamp(1rem, 4vw, 3rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 72svh;
-    }
-    .room-copy p { color: #5f5f5f; max-width: 30rem; }
-    .room-map {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 1px;
-      background: var(--border-l);
-      min-height: 72svh;
-    }
-    .zone {
-      position: relative;
-      padding: 1rem;
-      background: #ECECEA;
-      color: var(--black);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .zone:nth-child(1) { grid-row: span 2; background: #DBDBD8; }
-    .zone b {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6vw, 6rem);
-      line-height: .82;
-      text-transform: uppercase;
-      letter-spacing: -.04em;
-      position: relative;
-      z-index: 1;
-    }
-    .zone span {
-      font-size: .72rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #666;
-      position: relative;
-      z-index: 1;
-    }
-    .zone::after {
-      content: "";
-      position: absolute;
-      inset: auto 1rem 1rem auto;
-      width: 38%;
-      aspect-ratio: 1;
-      border: 1px solid rgba(10,10,10,.18);
-      transform: rotate(45deg);
-    }
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 2fr repeat(3, 1fr);
-      border: 1px solid var(--border-l);
-      margin-top: 2rem;
-      overflow-x: auto;
-    }
-    .cell { min-width: 160px; padding: 1rem; border-right: 1px solid var(--border-l); border-bottom: 1px solid var(--border-l); font-family: var(--font-body); }
-    .cell.head { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; text-transform: uppercase; }
-    .collection-mini {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-l);
-      border-left: 0;
-      margin-top: 3rem;
-    }
-    .mini { border-left: 1px solid var(--border-l); padding: 1rem; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; }
-    .mini b { font-family: var(--font-display); font-size: 2.8rem; line-height: .82; text-transform: uppercase; }
-    .cta-full {
-      min-height: 80svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 6rem clamp(1rem, 4vw, 3rem);
-      background: var(--black);
-      color: var(--white);
-    }
-    .cta-full p { color: #999; max-width: 42rem; margin: 1.5rem 0 2rem; }
-    footer { padding: 1rem clamp(1rem, 4vw, 3rem); display: flex; justify-content: space-between; background: var(--black); color: #777; border-top: 1px solid var(--border); font-size: .8rem; }
-    .reveal { opacity: 0; transition: opacity .6s ease; }
-    .reveal.in { opacity: 1; }
     @media (max-width: 760px) {
-      .nav-links a:nth-child(n+2) { display: none; }
-      .tagline, .product-sec { grid-template-columns: 1fr; }
-      .product-sec { min-height: auto; padding-top: 6rem; }
-      .num { top: 2rem; right: 0; transform: none; font-size: 14rem; }
+      :root { --sec: 4rem; }
+      .btn:not(.menu-btn) { width: 100%; }
+      .hero-black { flex-flow: column; align-items: stretch; gap: 1rem; min-height: 100svh; padding-block: calc(var(--bar) + .5rem) 1.25rem; }
+      .hero-img { flex: 1 1 0; min-height: 16rem; aspect-ratio: auto; max-height: none; }
+      .hero-img img { object-position: 12%; }  /* ソファを切らない位置 */
+      .tagline { order: 1; flex: none; grid-template-columns: 1fr; }
+      .room-system, .room-map, .product-sec { grid-template-columns: 1fr; }
+      .room-copy { min-height: 0; }
+      .room-map { grid-template-rows: none; padding-left: 0; }
+      .zone, .zone:first-child { grid-row: auto; min-height: 184px; }
+      .zone svg { width: 11rem; }
+      .product-sec { min-height: 0; gap: 2rem; }
       .meta { grid-template-columns: 1fr; }
-      .spec-grid { grid-template-columns: repeat(4, minmax(150px, 1fr)); }
-      .collection-mini { grid-template-columns: 1fr 1fr; }
-      .room-system, .room-map { grid-template-columns: 1fr; }
-      .room-copy, .room-map { min-height: auto; }
-      .zone:nth-child(1) { grid-row: auto; min-height: 260px; }
-      .zone { min-height: 190px; }
-      footer { display: block; }
+      .meta div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; padding: .75rem 1rem; }
+      .meta dt { margin: 0; }
+      /* 比較表は 1 製品を 2 段に積む。左が名前と素材、右が値段と寸法 */
+      .spec-grid, .spec-grid :is(thead, tbody) { display: block; }
+      .spec-grid tr { display: grid; grid-template: "name price" "mat size" / 1fr auto; gap: .35rem 1rem; align-items: baseline; padding: 1rem; }
+      .spec-grid tr:not(thead tr) { border-top: 1px solid var(--line); }
+      .spec-grid tr > * { padding: 0; border: 0; }
+      .spec-grid tr > :nth-child(1) { grid-area: name; width: auto; }
+      .spec-grid tr > :nth-child(2) { grid-area: mat; }
+      .spec-grid tr > :nth-child(3) { grid-area: size; text-align: right; }
+      .spec-grid tr > :nth-child(4) { grid-area: price; text-align: right; }
+      .collection-mini { grid-template-columns: 1fr; }
+      .mini { min-height: 128px; }
     }
   </style>
 </head>
 <body>
-  <nav><a class="logo" href="#">BLOC</a><div class="nav-links"><a href="#p01">Products</a><a href="#specs">Specs</a><a href="#collection">Collection</a></div></nav>
-  <main>
-    <section class="hero-black">
-      <h1>BLOC</h1>
-      <div class="tagline"><p>家具は、狭い部屋の制約を自己表現に変える都市の道具である。</p><span class="scroll">Scroll</span></div>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="bar dark">
+    <a class="logo" href="#main">BLOC</a>
+    <nav class="site-nav" aria-label="ページ内">
+      <button class="btn menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 5h16M0 11h16"/></svg>Menu</span></button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#p01">Products</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#collection">Collection</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero-black dark">
+      <h1 lang="en">BLOC</h1>
+      <div class="tagline"><p>家具は、狭い部屋の制約を<wbr>自己表現に変える<wbr>都市の道具である。</p><span class="scroll" aria-hidden="true">Scroll</span></div>
+      <div class="hero-img"><img src="https://images.unsplash.com/photo-1649429710616-dad56ce9a076?auto=format&fit=crop&w=1200&q=75" srcset="https://images.unsplash.com/photo-1649429710616-dad56ce9a076?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1649429710616-dad56ce9a076?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1649429710616-dad56ce9a076?auto=format&fit=crop&w=1600&q=75 1600w, https://images.unsplash.com/photo-1649429710616-dad56ce9a076?auto=format&fit=crop&w=2400&q=75 2400w" sizes="(max-width: 760px) 120vw, 94vw" alt="高層ビルの見える窓辺に置いた緑のソファと、小さな丸テーブル" fetchpriority="high"></div>
     </section>
-    <section class="room-system">
+    <section class="room-system light">
       <div class="room-copy">
-        <div><p class="kicker">Room system</p><h2>ONE<br>ROOM,<br>FOUR<br>BLOCKS.</h2></div>
-        <p>BoConceptやArticleのような部屋別ブラウズを、BLOCではより硬く、番号制の都市生活システムとして再構成する。まず部屋の使い方を決め、次に製品番号と寸法で判断する。</p>
+        <div><p class="kicker">Room system</p><h2 lang="en">ONE<br>ROOM,<br>THREE<br>BLOCKS.</h2></div>
+        <p>部屋ごとに家具を<wbr>選ぶやり方を、BLOCはより硬く、番号制の仕組みに<wbr>組み直す。まず部屋の使い方を決め、次に製品番号と<wbr>寸法で判断する。</p>
       </div>
-      <div class="room-map" aria-label="BLOC room system map">
-        <a class="zone" href="#p01"><span>living / sleep</span><b>BASE</b></a>
-        <a class="zone" href="#p02"><span>storage / wall</span><b>GRID</b></a>
-        <a class="zone" href="#p03"><span>work / eat</span><b>EDGE</b></a>
+      <div class="room-map" role="group" aria-label="部屋の使い方から選ぶ">
+        <a class="zone" href="#p01"><span>living / sleep</span><b>BASE</b><svg viewBox="0 0 190 152" aria-hidden="true"><path d="M21 103V89h154v14M7 103h14v42H7zM175 103h14v42h-14zM21 117h154v14H21zM98 89v42M21 131v14h154v-14M13 145v6M98 145v6M183 145v6"/></svg></a>
+        <a class="zone" href="#p02"><span>storage / wall</span><b>GRID</b><svg viewBox="0 0 190 152" aria-hidden="true"><path d="M93 3h96v148H93zM93 40h96M93 77h96M93 114h96M141 3v148M136 129v7M146 129v7"/></svg></a>
+        <a class="zone" href="#p03"><span>work / eat</span><b>EDGE</b><svg viewBox="0 0 190 152" aria-hidden="true"><path d="M69 79h120v4H69zM129 79v4M75 83v68h5V83M183 83v68h-5V83"/></svg></a>
       </div>
     </section>
-    <section class="product-sec dark" id="p01"><div class="num">01</div><div class="product-img reveal"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80" alt="Modular low sofa"></div><div class="product-copy reveal"><p class="kicker">Modular seat</p><h2>BASE<br>SOFA</h2><p>低い視線、硬い輪郭、自由な組み換え。都市のワンルームに余白を作るソファ。</p><div class="meta"><div><b>Material</b>Recycled fabric / steel frame</div><div><b>Size</b>W1820 D840 H620</div><div><b>Color</b>Charcoal / Bone</div><div><b>Price</b><span class="price">¥148,000</span></div></div><a href="#specs" class="btn">Compare Specs</a></div></section>
-    <section class="product-sec light" id="p02"><div class="num">02</div><div class="product-copy reveal"><p class="kicker">Compact storage</p><h2>GRID<br>SHELF</h2><p>見せる収納と隠す収納を一体化。壁を家具化する、都市生活者のためのストレージ。</p><div class="meta"><div><b>Material</b>Powder coated aluminum</div><div><b>Size</b>W960 D360 H1480</div><div><b>Color</b>White / Black</div><div><b>Price</b><span class="price">¥92,000</span></div></div><a href="#specs" class="btn">Compare Specs</a></div><div class="product-img reveal"><img src="https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=1200&q=80" alt="Minimal urban shelving"></div></section>
-    <section class="product-sec dark" id="p03"><div class="num">03</div><div class="product-img reveal"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Compact table in apartment"></div><div class="product-copy reveal"><p class="kicker">Work / eat / fold</p><h2>EDGE<br>TABLE</h2><p>仕事、食事、制作を一枚の面に集約する。折り畳めるが、仮設に見えないテーブル。</p><div class="meta"><div><b>Material</b>Oak veneer / black steel</div><div><b>Size</b>W1200 D700 H720</div><div><b>Color</b>Oak / Asphalt</div><div><b>Price</b><span class="price">¥76,000</span></div></div><a href="#specs" class="btn">Compare Specs</a></div></section>
-    <section class="section" id="specs"><p class="kicker">Specification table</p><h2>COMPARE<br>WITHOUT<br>NOISE</h2><div class="spec-grid reveal"><div class="cell head">Product</div><div class="cell head">Material</div><div class="cell head">Size</div><div class="cell head">Price</div><div class="cell">BASE SOFA</div><div class="cell">Recycled fabric</div><div class="cell">1820 / 840 / 620</div><div class="cell">¥148,000</div><div class="cell">GRID SHELF</div><div class="cell">Aluminum</div><div class="cell">960 / 360 / 1480</div><div class="cell">¥92,000</div><div class="cell">EDGE TABLE</div><div class="cell">Oak / steel</div><div class="cell">1200 / 700 / 720</div><div class="cell">¥76,000</div></div></section>
-    <section class="section" id="collection"><p class="kicker">Full collection</p><h2>FOUR<br>OBJECTS</h2><div class="collection-mini reveal"><div class="mini"><span>01</span><b>BASE SOFA</b><span>Seat</span></div><div class="mini"><span>02</span><b>GRID SHELF</b><span>Storage</span></div><div class="mini"><span>03</span><b>EDGE TABLE</b><span>Table</span></div><div class="mini"><span>04</span><b>BLOCK LAMP</b><span>Light</span></div></div></section>
-    <section class="cta-full"><p class="kicker">Urban furniture system</p><h2>BUILD<br>YOUR<br>ROOM.</h2><p>BLOCは架空の都市型家具ブランドです。実在の店舗・商品ではありません。</p><a class="btn" href="#p01">Back to Products</a></section>
+    <section class="product-sec dark" id="p01">
+      <div class="product-img reveal"><img src="https://images.unsplash.com/photo-1791138960935-70f1aedbb7fb?auto=format&fit=crop&w=1200&q=75" srcset="https://images.unsplash.com/photo-1791138960935-70f1aedbb7fb?auto=format&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1791138960935-70f1aedbb7fb?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1791138960935-70f1aedbb7fb?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1791138960935-70f1aedbb7fb?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 760px) 100vw, 68vw" alt="赤いキッチンのある部屋の真ん中に置いた、低く角ばった灰色の組み合わせソファ" loading="lazy" decoding="async"></div>
+      <div class="product-copy reveal">
+        <p class="kicker">Modular seat</p>
+        <h2 lang="en"><span class="num" aria-hidden="true">01</span>BASE<br>SOFA</h2>
+        <p>低い視線、硬い輪郭、自由な組み換え。都市のワンルームに<wbr>余白を作るソファ。</p>
+        <dl class="meta">
+          <div><dt>Material</dt><dd>Recycled fabric / steel frame</dd></div>
+          <div><dt>Size</dt><dd>W1820 D840 H620</dd></div>
+          <div><dt>Color</dt><dd>Charcoal / Bone</dd></div>
+          <div><dt>Price</dt><dd class="price">¥148,000</dd></div>
+        </dl>
+        <a class="btn" href="#specs"><span>Compare Specs</span></a>
+      </div>
+    </section>
+    <section class="product-sec light" id="p02">
+      <div class="product-img reveal"><img src="https://images.unsplash.com/photo-1761330439863-c5054148d0c1?auto=format&fit=crop&w=1200&q=75" srcset="https://images.unsplash.com/photo-1761330439863-c5054148d0c1?auto=format&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1761330439863-c5054148d0c1?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1761330439863-c5054148d0c1?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1761330439863-c5054148d0c1?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 760px) 92vw, 46vw" alt="細い金属の枠を格子に組んだ白い棚と、その下の扉付きの収納" loading="lazy" decoding="async"></div>
+      <div class="product-copy reveal">
+        <p class="kicker">Compact storage</p>
+        <h2 lang="en"><span class="num" aria-hidden="true">02</span>GRID<br>SHELF</h2>
+        <p>見せる収納と<wbr>隠す収納を一体化。壁を家具化する、都市生活者のための<wbr>ストレージ。</p>
+        <dl class="meta">
+          <div><dt>Material</dt><dd>Powder coated aluminum</dd></div>
+          <div><dt>Size</dt><dd>W960 D360 H1480</dd></div>
+          <div><dt>Color</dt><dd>White / Black</dd></div>
+          <div><dt>Price</dt><dd class="price">¥92,000</dd></div>
+        </dl>
+        <a class="btn" href="#specs"><span>Compare Specs</span></a>
+      </div>
+    </section>
+    <section class="product-sec dark" id="p03">
+      <div class="product-img reveal"><img src="https://images.unsplash.com/photo-1696510818189-84b6f6ef4677?auto=format&fit=crop&w=1200&q=75" srcset="https://images.unsplash.com/photo-1696510818189-84b6f6ef4677?auto=format&fit=crop&w=480&q=75 480w, https://images.unsplash.com/photo-1696510818189-84b6f6ef4677?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1696510818189-84b6f6ef4677?auto=format&fit=crop&w=1200&q=75 1200w, https://images.unsplash.com/photo-1696510818189-84b6f6ef4677?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 760px) 100vw, 68vw" alt="黒い鉄の脚に木の天板を載せたテーブルと、その横を通り過ぎる人" loading="lazy" decoding="async"></div>
+      <div class="product-copy reveal">
+        <p class="kicker">Work / eat / fold</p>
+        <h2 lang="en"><span class="num" aria-hidden="true">03</span>EDGE<br>TABLE</h2>
+        <p>仕事、食事、制作を<wbr>一枚の面に集約する。折り畳めるが、仮設に見えない<wbr>テーブル。</p>
+        <dl class="meta">
+          <div><dt>Material</dt><dd>Oak veneer / black steel</dd></div>
+          <div><dt>Size</dt><dd>W1200 D700 H720</dd></div>
+          <div><dt>Color</dt><dd>Oak / Asphalt</dd></div>
+          <div><dt>Price</dt><dd class="price">¥76,000</dd></div>
+        </dl>
+        <a class="btn" href="#specs"><span>Compare Specs</span></a>
+      </div>
+    </section>
+    <section class="section light" id="specs">
+      <p class="kicker">Specification table</p>
+      <h2 id="specs-title" lang="en">COMPARE<br>WITHOUT<br>NOISE</h2>
+      <table class="spec-grid reveal" aria-labelledby="specs-title">
+        <thead><tr><th scope="col">Product</th><th scope="col">Material</th><th scope="col">Size</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">BASE SOFA</th><td>Recycled fabric</td><td>1820 / 840 / 620</td><td>¥148,000</td></tr>
+          <tr><th scope="row">GRID SHELF</th><td>Aluminum</td><td>960 / 360 / 1480</td><td>¥92,000</td></tr>
+          <tr><th scope="row">EDGE TABLE</th><td>Oak / steel</td><td>1200 / 700 / 720</td><td>¥76,000</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="section light" id="collection">
+      <p class="kicker">Full collection</p>
+      <h2 lang="en">THREE<br>OBJECTS</h2>
+      <ul class="collection-mini reveal">
+        <li class="mini"><span>01</span><b>BASE SOFA</b><span>Seat</span></li>
+        <li class="mini"><span>02</span><b>GRID SHELF</b><span>Storage</span></li>
+        <li class="mini"><span>03</span><b>EDGE TABLE</b><span>Table</span></li>
+      </ul>
+    </section>
+    <section class="cta-full dark">
+      <p class="kicker">Urban furniture system</p>
+      <h2 lang="en">BUILD<br>YOUR<br>ROOM.</h2>
+      <p>BLOCは架空の<wbr>都市型家具ブランドです。実在の店舗・商品では<wbr>ありません。</p>
+      <a class="btn" href="#p01"><span>Back to Products</span></a>
+    </section>
   </main>
-  <footer><span>© 2026 BLOC</span><span>Fictional design study</span></footer>
+  <footer class="dark"><span>© 2026 BLOC</span><span>Fictional design study</span></footer>
   <script>
-    const io = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-    }), { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const menu = document.getElementById('site-menu');
+    const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+    matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
+
+    // 帯の色を、帯のすぐ下にある節の黒・白に合わせる
+    const bar = document.querySelector('.bar');
+    const sections = [...document.querySelectorAll('main > section')];
+    const matchGround = () => {
+      const under = sections.findLast(s => s.getBoundingClientRect().top <= bar.offsetHeight + 1);
+      bar.classList.toggle('light', !!under?.classList.contains('light'));
+    };
+    addEventListener('scroll', matchGround, { passive: true });
+    matchGround();
+
+    // 題字の字体（900）が届いたら、題字を幅いっぱいにする
+    const fit = () => document.documentElement.classList.toggle('fit', [...document.fonts].some(f => f.weight === '900' && f.status === 'loaded'));
+    document.fonts.addEventListener('loadingdone', fit);
+    fit();
+
+    // ボタンが傾く側を、触れた位置で決める（動きの手本は UI Moments の Rocker Switch）
+    document.querySelectorAll('.btn').forEach(btn => {
+      const lean = e => {
+        const { left, width } = btn.getBoundingClientRect();
+        btn.style.setProperty('--side', e.clientX < left + width / 2 ? -1 : 1);
+      };
+      btn.addEventListener('pointermove', lean);
+      // 指では :active が遅れることがあるので、押した瞬間の印は自分で付ける
+      btn.addEventListener('pointerdown', e => { lean(e); btn.classList.add('down'); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => btn.addEventListener(type, () => btn.classList.remove('down')));
+    });
+
+    // まだ画面の下にあるものだけ隠し、見えたら現す。通り過ぎたものも現す
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+        if (isIntersecting) { target.classList.remove('wait'); io.unobserve(target); }
+      }), { rootMargin: '100000px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); }
+      });
+    }
   </script>
 </body>
 </html>

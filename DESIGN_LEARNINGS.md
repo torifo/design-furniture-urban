@@ -2,7 +2,7 @@
 
 ## 目的
 
-都市生活者ペルソナ（20–35代）は「スタンスが伝わるまでの時間」が短い。BLOCでは、黒白交互セクション×超大型コンデンストタイポグラフィによって、写真がなくても「このブランドは自分向けかどうか」を瞬時に判断できる体験を設計した。
+都市生活者ペルソナ（20–35代）は「スタンスが伝わるまでの時間」が短い。BLOCでは、黒白交互セクション×超大型コンデンストタイポグラフィで骨組みを作り、色は家具の写真だけに持たせて、「このブランドは自分向けかどうか」を瞬時に判断できる体験を設計した。
 
 BLOCは架空ブランドであり、実在の店舗・商品ではない。
 
@@ -10,47 +10,50 @@ BLOCは架空ブランドであり、実在の店舗・商品ではない。
 
 ## 「グラフィックデザインがUIになる」実験
 
-BLOCの設計課題は**タイポグラフィだけで画面が成立するか**。
+BLOCの設計課題は**黒白の地とタイポグラフィだけで画面の骨組みが立つか**。
 
 | 捨てたもの | 理由 |
 |-----------|------|
-| ライフスタイル写真 | タイポが主役のとき写真は「添付」になる |
+| 白黒に落とした写真 | 家具が沈み、値段だけが目立つ。色は写真に任せる |
 | grain / cursor | グラフィックデザインの純度を下げない |
 | セリフフォント | 都市的・現代的・建築的。装飾的な書体は場違い |
 | 柔らかいグラデーション | ハードエッジが建築的な誠実さを作る |
 | ローダー | 都市生活者は待たない。インスタントに始める |
 
-写真があると視線がそこに集中し、タイポグラフィが「説明」に格下げされる。BLOCでは**製品写真は各セクションに1枚のみ**配置し、タイポと等面積に扱う。
+写真が多いと視線がそこに集中し、タイポグラフィが「説明」に格下げされる。BLOCでは**写真は最初の画面と製品ごとに1枚のみ**配置し、タイポと等面積に扱う。
 
 ---
 
 ## レイアウト
 
 ```
-全黒ヒーロー（100svh）→ 製品01（黒）→ 製品02（白）→ 製品03（黒）
+全黒ヒーロー（題字＋写真）→ 部屋の図（白）→ 製品01（黒）→ 製品02（白）→ 製品03（黒）
 → スペックテーブル（白）→ コレクショングリッド → フルブラックCTA → 1行フッター
 ```
 
 ### 黒白交互の仕組み
 
 ```css
-.product-sec          { background: var(--black); color: var(--white); }
-.product-sec.light    { background: var(--white); color: var(--black); }
+.dark  { --ground: var(--black); --ink: var(--white); --line: #2A2A28; --muted: #A3A3A0; --plate: #232321; }
+.light { --ground: var(--white); --ink: var(--black); --line: #DCDCDA; --muted: #5A5A57; --plate: #E2E2DF; }
+.dark, .light { background: var(--ground); color: var(--ink); }
 ```
 
-単純だが強力。視線が「切り替わる」たびに意識がリセットされ、各製品への集中が生まれる。
+単純だが強力。視線が「切り替わる」たびに意識がリセットされ、各製品への集中が生まれる。線・添え書き・ボタンの面の色も同じ2つの組に持たせておくと、節にクラスを付けるだけで全部が反転する。
 
-### 背景装飾番号
+### 装飾番号
 
 ```css
-.product-num-bg {
-  font-size: clamp(16rem, 35vw, 50rem);
-  font-weight: 900;
-  opacity: 0.06;
+h2   { position: relative; }
+.num {                     /* h2 の中に置く。製品名の右、底は2行目とそろう */
   position: absolute;
+  z-index: -1;
+  right: .01em;
+  bottom: 0;
+  font-size: 2.8em;        /* 製品名の大きさに連動。画面の幅ごとの指定がいらない */
+  opacity: 0.06;
   pointer-events: none;
   user-select: none;
-  line-height: 0.85;
 }
 ```
 
@@ -65,65 +68,61 @@ BLOCの設計課題は**タイポグラフィだけで画面が成立するか**
 ```css
 :root {
   --black:  #0A0A0A;   /* pure blackより0.04%明るい。温度がわずかにある */
-  --accent: #E84C1B;   /* ホットオレンジレッド。価格とCTAのみ使用 */
+  --accent: #E84C1B;   /* ホットオレンジレッド。触れたとき・押したとき・選んだときだけ */
   --font-display: 'Barlow Condensed', sans-serif;
 }
 
-/* ヒーロー大型タイポ */
-.hero-title {
-  font-size: clamp(6rem, 20vw, 22rem);
+/* ヒーロー大型タイポ。スマホは4文字で幅いっぱい、広い画面は高さの3割 */
+h1 {
+  font-size: min((100vw - 2 * var(--edge)) * .58, 31svh);
   font-weight: 900;
   letter-spacing: -0.04em;   /* タイトな詰め。建築的 */
-  line-height: 0.85;
+  line-height: 0.82;
 }
 
-/* CTAはハードエッジ */
-.bloc-cta {
-  border: 1px solid currentColor;
-  padding: 1rem 2.5rem;
-  transition: background .15s, color .15s;   /* sharpな切り替え */
-}
-.bloc-cta:hover { background: currentColor; color: var(--black); }
+/* ボタンは壁のスイッチ。枠の中の面が、押した側へ傾く */
+.btn      { --side: 1; --tilt: 0deg; container-type: inline-size; border: 1px solid currentColor; padding: 3px; }
+.btn span { background: var(--plate);
+            transform: perspective(300cqw) rotateY(calc(var(--side) * var(--tilt)));
+            transition: transform .45s cubic-bezier(.3, 1.45, .5, 1); }
 ```
 
-`letter-spacing: -0.04em` と `line-height: 0.85` の組み合わせが「建築的なタイポグラフィ」を作る。詰まることで凝縮された都市感が出る。
+`letter-spacing: -0.04em` と `line-height: 0.82` の組み合わせが「建築的なタイポグラフィ」を作る。詰まることで凝縮された都市感が出る。
 
 ---
 
 ## フォント
 
-- Display: `Barlow Condensed weight 900/800/700`  
+- Display: `Barlow Condensed weight 900/800`  
   — コンデンストで都市的。大型サイズでも画面幅を食わない。Archivo Blackより横幅が狭く密度が高い
-- Body: `Barlow weight 300/400`  
+- Body: `Barlow weight 400/500`  
   — 同一ファミリーで統一感。切り替えが自然
 
-`clamp(6rem, 20vw, 22rem)` の範囲設定が重要。375pxでも6remで読めるヒーロータイトル、1440pxでも22rem止まりで溢れない。
+題字は `clamp()` の上下限ではなく「幅いっぱい」と「高さの3割」の小さいほうで決める。360pxでは写真と左右の端がそろい、横長の画面でも写真を最初の画面から押し出さない。
 
 ---
 
 ## アクセントカラーの使い方
 
-`#E84C1B` は **3箇所のみ** 使用する：
-1. 製品価格
-2. CTAテキスト（白セクション内）
-3. フルブラックCTAのボタン
+`#E84C1B` は **触れたときだけ** 使用する：
+1. ボタンとメニューの行に、触れた・押したとき
+2. キーボードで選んだときの枠
 
-それ以外で使うと希少価値が失われ、単なる「赤いサイト」になる。
+止まっている画面で色を持つのは写真だけにする。価格や小さな見出しに使うと希少価値が失われ、単なる「赤いサイト」になる。
 
 ---
 
 ## スペックテーブルの設計
 
 ```css
-.specs-table {
+/* 760px以下は、1製品を2段に積む。見出しの行も同じ並び */
+.spec-grid tr {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template: "name price" "mat size" / 1fr auto;
 }
-.specs-header-cell { font-family: var(--font-display); font-weight: 700; }
-.specs-cell        { font-size: 0.8rem; letter-spacing: 0.05em; }
 ```
 
-`<table>` を使わない理由：モバイルでの列制御とborder-collapseの代替がCSS Gridで完結する。
+`<table>` のまま、狭い画面だけ行をCSS Gridに切り替える。横に流さなくても値段と寸法が右端にそろい、読み上げにも表として伝わる。
 
 ---
 
@@ -136,5 +135,15 @@ BLOCの設計課題は**タイポグラフィだけで画面が成立するか**
 | 製品表示 | テーブルリスト | 番号制セクション（1製品1章） |
 | フォント | DM Serif + IBM Plex Mono | Barlow Condensed + Barlow |
 | アクセント | 錆び赤 #8B3829 | ホットオレンジ #E84C1B |
-| アニメーション | opacity 0.6s（印刷的） | opacity 0.8s（瞬時） |
-| 写真の役割 | プロセス・職人 | 1枚のみ。タイポと等面積 |
+| アニメーション | 注文表の板を積む / 0.45s | ボタンが壁のスイッチのように傾く / 0.45s |
+| 写真の役割 | 工房・素材・職人の手元 | 1枚のみ。タイポと等面積、色を持つのは写真だけ |
+
+---
+
+## 2026-12 の見直し
+
+- 黒い余白に題字だけの最初の画面は、強くても何の店か伝わらない。題字はそのままに、余白だった所へ色のある家具の写真を1枚入れると、店の中身と世界観が同時に伝わる。
+- 固定の帯を `mix-blend-mode: difference` で反転させると、見出しや写真が下を通るたびに読めなくなる。不透明の帯にして、すぐ下の節と同じ黒・白に替えれば、同じ印象のまま読める。
+- 番号で選ばせる店の飾り数字は、画面の端で切らずに名前の横へ全部見せる。薄いままでも「01」と読める。
+- 縮尺をそろえた線画を並べると、寸法の数字を読まなくても低い・高いが分かる。飾りの図形を置くより場所が生きる。
+- 指で押したときの `:active` は付くのが遅れることがある。押し心地を売りにする部品は、`pointerdown` で自分で印を付ける。
