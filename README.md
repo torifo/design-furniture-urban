@@ -85,3 +85,13 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 | luxury | VELA | ラグジュアリー・アトリエ | 40–60代、ラグジュアリー層 | [design.furniture-luxury.riumu.net](https://design.furniture-luxury.riumu.net/) |
 | artisan | BURL | 職人工房・カタログ | 25–45代、クラフト志向 | [design.furniture-artisan.riumu.net](https://design.furniture-artisan.riumu.net/) |
 | **urban** | **BLOC** | **アーバン・グラフィック** | **20–35代、都市生活者** | [design.furniture-urban.riumu.net](https://design.furniture-urban.riumu.net/) |
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
+同梱の `SKILL.md` を手元のエージェントに読ませて、デザインの参考にすることはできます。
+
+写真は Unsplash のもので、[Unsplash License](https://unsplash.com/license) に従います。
